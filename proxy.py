@@ -11,6 +11,8 @@ import socket
 import socketserver
 from urllib.parse import urlsplit
 
+DEFAULT_HOST = "127.0.0.1"
+DEFAULT_PORT = 8888
 BUFFER_SIZE = 16 * 1024
 HEADER_LIMIT = 32 * 1024
 BODY_LIMIT = 1024 * 1024
@@ -398,12 +400,12 @@ class ProxyServer(socketserver.ThreadingTCPServer):
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--port", type=int, default=8888, help="监听端口，默认 8888")
+    parser.add_argument("--port", type=int, default=DEFAULT_PORT, help=f"监听端口，默认 {DEFAULT_PORT}")
     args = parser.parse_args()
     if not 0 <= args.port <= 65535:
         parser.error("--port 必须处于 0–65535")
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
-    with ProxyServer(("127.0.0.1", args.port)) as server:
+    with ProxyServer((DEFAULT_HOST, args.port)) as server:
         logging.info("HTTP proxy listening on %s:%d", *server.server_address)
         try:
             server.serve_forever()

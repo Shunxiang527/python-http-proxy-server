@@ -1,3 +1,3 @@
 # 启动代理服务器
 
-在装有 Python 3.10 或更高版本的 Windows 上，解压工程后双击 [start-proxy.cmd](start-proxy.cmd)。
+下载 [start-proxy.exe](https://github.com/Shunxiang527/python-http-proxy-server/raw/refs/heads/main/start-proxy.exe)，然后在 Windows 文件资源管理器中双击它。
